@@ -1,0 +1,69 @@
+{
+  "name": "live-wallpaper",
+  "productName": "Live Wallpaper",
+  "version": "1.0.0",
+  "description": "Play a video or GIF as your animated Windows desktop wallpaper.",
+  "main": "src/main.js",
+  "author": {
+    "name": "Dafa Ghaitsa",
+    "email": "yogatamadafa9@email.com"
+  },
+  "homepage": "https://github.com/perdafos/live-wallpaper#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/perdafos/live-wallpaper.git"
+  },
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable",
+    "release": "electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.livewallpaper.app",
+    "productName": "Live Wallpaper",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "scripts/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "scripts/**/*"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "perdafos",
+      "repo": "live-wallpaper",
+      "releaseType": "release"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Live Wallpaper"
+    }
+  }
+}
